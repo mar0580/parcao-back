@@ -22,7 +22,7 @@ public class JwtServiceImpl implements IJwtService {
     private static final Logger logger = LoggerFactory.getLogger(JwtServiceImpl.class);
     private static final String CORRELATION_ID = "correlationId";
 
-    @Value("${parcao.app.jwtSecret:parcao-local-dev-secret-change-me-2026-very-long-key-for-hs512}")
+    @Value("${parcao.app.jwtSecret}")
     private String jwtSecret;
 
     @Value("${parcao.app.jwtExpirationMs:86400000}")
