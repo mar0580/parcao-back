@@ -41,6 +41,15 @@ public class CadastroUsuarios {
         return validarESalvar(novo);
     }
 
+    /** Um banco novo não tem quem cadastre os demais. Com qualquer usuário já cadastrado, não faz nada. */
+    public boolean criarPrimeiroAdministrador(String login, String email, String senha) {
+        if (!usuarios.listar().isEmpty()) {
+            return false;
+        }
+        criar(login, "Administrador", email, senha, Set.of(Perfil.ADMIN), Set.of());
+        return true;
+    }
+
     public Usuario alterar(Long id, String nome, String email, Set<Perfil> perfis, Set<Long> idsFiliais, Long solicitanteId) {
         Usuario alterado = buscar(id).alterar(nome, email, perfis, idsFiliais);
         if (id.equals(solicitanteId) && !alterado.perfis().contains(Perfil.ADMIN)) {

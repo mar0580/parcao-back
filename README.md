@@ -11,6 +11,18 @@ Java 21, Spring Boot 4.2, Spring Security com JWT, JPA e JDBC, Flyway, PostgreSQ
 1. Copie `.env.example` para `.env` e preencha banco e segredo JWT (o `.env` não vai para o Git).
 2. `mvn spring-boot:run`
 
+## Ambientes
+
+| Perfil | Quando vale | De onde vêm os valores |
+|---|---|---|
+| `dev` | padrão, na máquina local | `.env` |
+| `prd` | imagem Docker | variáveis de ambiente, sem `.env` |
+
+O `render.yaml` publica a API e um PostgreSQL no Render, com os segredos gerados lá. Em um banco sem usuários, a API cria o
+administrador `PARCAO_ADMIN_LOGIN` com a senha `PARCAO_ADMIN_SENHA` (painel do Render, em *Environment*). Troque a senha no
+primeiro acesso. No plano gratuito a API dorme após 15 minutos sem uso, o banco **expira em 30 dias** e não há saída para
+SMTP, então os e-mails ficam desligados.
+
 As migrações em `src/main/resources/db/migration` são aplicadas na subida. Um banco que já tinha as tabelas é tratado como V1.
 
 ## Testes
