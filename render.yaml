@@ -1,0 +1,44 @@
+# Producao no Render (Blueprint). Os segredos sao gerados e guardados la, nunca aqui.
+services:
+  - type: web
+    name: parcao-api
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /actuator/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prd
+      - key: TZ
+        value: America/Sao_Paulo
+      - key: DATABASE_URL
+        fromDatabase:
+          name: parcao-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: parcao-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: parcao-db
+          property: password
+      # O Render gera 44 caracteres por valor e a assinatura HS512 exige 64: a API junta os dois
+      - key: PARCAO_APP_JWT_SECRET_1
+        generateValue: true
+      - key: PARCAO_APP_JWT_SECRET_2
+        generateValue: true
+      - key: PARCAO_ADMIN_LOGIN
+        value: admin
+      - key: PARCAO_ADMIN_SENHA
+        generateValue: true
+
+databases:
+  - name: parcao-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "15"
+    databaseName: parcao
+    user: parcao
+    ipAllowList: [] # so a API acessa, pela rede interna
