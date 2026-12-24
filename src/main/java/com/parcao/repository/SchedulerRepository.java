@@ -3,8 +3,8 @@ package com.parcao.repository;
 import com.parcao.service.ISchedulerService;
 import org.springframework.stereotype.Repository;
 
-import javax.persistence.*;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.*;
+import jakarta.persistence.PersistenceContext;
 import java.sql.Timestamp;
 import java.util.List;
 

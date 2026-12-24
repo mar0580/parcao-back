@@ -43,69 +43,66 @@ public class WebSecurityConfig {
     logger.info("Configurando SecurityFilterChain com autenticação JWT");
 
     return http
-            .cors().configurationSource(corsConfigurationSource())
-            .and()
-            .csrf().disable()
-            .exceptionHandling().authenticationEntryPoint(unauthorizedHandler)
-            .and()
-            .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            .and()
+            .cors(c -> c.configurationSource(corsConfigurationSource()))
+            .csrf(c -> c.disable())
+            .exceptionHandling(e -> e.authenticationEntryPoint(unauthorizedHandler))
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                     // Endpoints públicos - autenticação
-                    .antMatchers("/api/auth/**").permitAll()
-                    .antMatchers("/api/test/**").permitAll()
-                    .antMatchers("/actuator/**").permitAll()
+                    .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers("/api/test/**").permitAll()
+                    .requestMatchers("/actuator/**").permitAll()
 
                     // Endpoints de usuário - apenas ADMIN pode criar/atualizar/deletar
-                    .antMatchers(HttpMethod.GET, "/api/usuario/**").authenticated()
-                    .antMatchers(HttpMethod.POST, "/api/usuario/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.PUT, "/api/usuario/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.DELETE, "/api/usuario/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/usuario/**").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/usuario/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/usuario/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/usuario/**").hasRole("ADMIN")
 
                     // Endpoints de cliente - autenticado pode ler, ADMIN/MODERATOR pode modificar
-                    .antMatchers(HttpMethod.GET, "/api/cliente/**").authenticated()
-                    .antMatchers(HttpMethod.POST, "/api/cliente/**").hasAnyRole("ADMIN", "MODERATOR")
-                    .antMatchers(HttpMethod.PUT, "/api/cliente/**").hasAnyRole("ADMIN", "MODERATOR")
-                    .antMatchers(HttpMethod.DELETE, "/api/cliente/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/cliente/**").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/cliente/**").hasAnyRole("ADMIN", "MODERATOR")
+                    .requestMatchers(HttpMethod.PUT, "/api/cliente/**").hasAnyRole("ADMIN", "MODERATOR")
+                    .requestMatchers(HttpMethod.DELETE, "/api/cliente/**").hasRole("ADMIN")
 
                     // Endpoints de filial - autenticado pode ler, ADMIN pode modificar
-                    .antMatchers(HttpMethod.GET, "/api/filial/**").authenticated()
-                    .antMatchers(HttpMethod.POST, "/api/filial/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.PUT, "/api/filial/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.DELETE, "/api/filial/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/filial/**").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/filial/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/filial/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/filial/**").hasRole("ADMIN")
 
                     // Endpoints de produto - autenticado pode ler, ADMIN pode modificar
-                    .antMatchers(HttpMethod.GET, "/api/produto/**").authenticated()
-                    .antMatchers(HttpMethod.POST, "/api/produto/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.PUT, "/api/produto/**").hasAnyRole("ADMIN", "MODERATOR")
-                    .antMatchers(HttpMethod.DELETE, "/api/produto/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/produto/**").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/produto/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/produto/**").hasAnyRole("ADMIN", "MODERATOR")
+                    .requestMatchers(HttpMethod.DELETE, "/api/produto/**").hasRole("ADMIN")
 
                     // Endpoints de taxa de venda - autenticado pode ler, ADMIN pode modificar
-                    .antMatchers(HttpMethod.GET, "/api/taxavenda/**").authenticated()
-                    .antMatchers(HttpMethod.POST, "/api/taxavenda/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.PUT, "/api/taxavenda/**").hasRole("ADMIN")
-                    .antMatchers(HttpMethod.DELETE, "/api/taxavenda/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/taxavenda/**").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/taxavenda/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/taxavenda/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/taxavenda/**").hasRole("ADMIN")
 
                     // Endpoints de pedido - autenticado pode criar e ler
-                    .antMatchers("/api/pedido/**").authenticated()
+                    .requestMatchers("/api/pedido/**").authenticated()
 
                     // Endpoints de abastecimento - autenticado pode usar
-                    .antMatchers("/api/abastecimento/**").authenticated()
+                    .requestMatchers("/api/abastecimento/**").authenticated()
 
                     // Endpoints de fechamento de caixa - autenticado pode usar
-                    .antMatchers("/api/fechamentocaixa/**").authenticated()
+                    .requestMatchers("/api/fechamentocaixa/**").authenticated()
 
                     // Endpoints de venda - autenticado pode usar
-                    .antMatchers("/api/venda/**").authenticated()
+                    .requestMatchers("/api/venda/**").authenticated()
 
                     // Endpoints de email - ADMIN/MODERATOR
-                    .antMatchers("/api/email/**").hasAnyRole("ADMIN", "MODERATOR")
+                    .requestMatchers("/api/email/**").hasAnyRole("ADMIN", "MODERATOR")
 
                     // Endpoints de estatística - autenticado pode ler
-                    .antMatchers("/api/estatistica/**").authenticated()
+                    .requestMatchers("/api/estatistica/**").authenticated()
 
                     // Kafka - apenas ADMIN
-                    .antMatchers("/api/kafka/**").hasRole("ADMIN")
+                    .requestMatchers("/api/kafka/**").hasRole("ADMIN")
 
                     // Qualquer outra requisição precisa estar autenticado
                     .anyRequest().authenticated()

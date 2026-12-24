@@ -11,7 +11,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
@@ -51,10 +51,10 @@ public class JwtServiceImpl implements IJwtService {
         Date expiration = new Date(now.getTime() + jwtExpirationMs);
 
         String token = Jwts.builder()
-                .setSubject(user.getUsername())
-                .setIssuedAt(now)
-                .setExpiration(expiration)
-                .signWith(signingKey, SignatureAlgorithm.HS512)
+                .subject(user.getUsername())
+                .issuedAt(now)
+                .expiration(expiration)
+                .signWith(signingKey, Jwts.SIG.HS512)
                 .compact();
 
         logger.info("[correlationId={}] Token JWT gerado com sucesso para usuário: {}", correlationId, user.getUsername());
@@ -66,11 +66,11 @@ public class JwtServiceImpl implements IJwtService {
         String correlationId = MDC.get(CORRELATION_ID);
         logger.info("[correlationId={}] Extraindo username do token", correlationId);
 
-        String username = Jwts.parserBuilder()
-                .setSigningKey(signingKey)
+        String username = Jwts.parser()
+                .verifyWith(signingKey)
                 .build()
-                .parseClaimsJws(token)
-                .getBody()
+                .parseSignedClaims(token)
+                .getPayload()
                 .getSubject();
 
         logger.info("[correlationId={}] Username extraído: {}", correlationId, username);
@@ -83,10 +83,10 @@ public class JwtServiceImpl implements IJwtService {
         logger.info("[correlationId={}] Validando token JWT", correlationId);
 
         try {
-            Jwts.parserBuilder()
-                    .setSigningKey(signingKey)
+            Jwts.parser()
+                    .verifyWith(signingKey)
                     .build()
-                    .parseClaimsJws(authToken);
+                    .parseSignedClaims(authToken);
 
             logger.info("[correlationId={}] Token JWT válido", correlationId);
             return true;

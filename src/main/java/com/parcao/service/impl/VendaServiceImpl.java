@@ -1,6 +1,6 @@
 package com.parcao.service.impl;
 
-import com.google.common.base.Strings;
+import org.springframework.util.StringUtils;
 import com.parcao.repository.VendaRepository;
 import com.parcao.exception.ResourceNotFoundException;
 import com.parcao.dto.ControleDiarioValoresDTO;
@@ -109,7 +109,7 @@ public class VendaServiceImpl implements IVendaService {
         for (Produto p : produtos) {
             List<Object[]> somatorioTotalBrutoPeriodo = vendaRepository.somatorioTotalBrutoPeriodo(idFilial, p.getId(), Util.dateToInicialTimestamp(dataInicial), Util.dateToFinalTimestamp(dataFinal));
             for (Object[] itemSomatorioTotalBrutoPeriodo : somatorioTotalBrutoPeriodo) {
-                if (!Strings.isNullOrEmpty(itemSomatorioTotalBrutoPeriodo[3].toString())) {
+                if (StringUtils.hasLength(itemSomatorioTotalBrutoPeriodo[3].toString())) {
                     valorTotalBruto = valorTotalBruto.add(new BigDecimal(itemSomatorioTotalBrutoPeriodo[3].toString()).multiply(new BigDecimal(itemSomatorioTotalBrutoPeriodo[2].toString())));
                 }
             }

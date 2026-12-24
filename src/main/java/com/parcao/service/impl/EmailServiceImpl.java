@@ -2,8 +2,8 @@ package com.parcao.service.impl;
 
 import com.parcao.model.EmailDetails;
 import java.io.File;
-import javax.mail.MessagingException;
-import javax.mail.internet.MimeMessage;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 
 import com.parcao.service.IEmailService;
 import org.springframework.beans.factory.annotation.Autowired;
